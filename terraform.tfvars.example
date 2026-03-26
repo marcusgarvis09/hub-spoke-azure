@@ -1,0 +1,32 @@
+###############################################################################
+# TERRAFORM.TFVARS
+# Override default variable values here.
+# DO NOT commit real credentials — use environment variables for secrets.
+# Rename this file to terraform.tfvars before running terraform apply.
+###############################################################################
+
+resource_group_name = "rg-hub-spoke-demo"
+location            = "eastus"
+environment         = "dev"
+
+common_tags = {
+  project     = "hub-spoke-demo"
+  owner       = "garvis-efezokhae"
+  managed_by  = "terraform"
+  environment = "dev"
+}
+
+# Hub
+hub_vnet_address_space = ["10.0.0.0/16"]
+gateway_subnet_cidr    = "10.0.0.0/27"
+firewall_subnet_cidr   = "10.0.1.0/26"
+bastion_subnet_cidr    = "10.0.2.0/27"
+mgmt_subnet_cidr       = "10.0.3.0/28"
+
+# Spoke A — Web Tier
+spoke_a_address_space = ["10.1.0.0/16"]
+spoke_a_subnet_cidr   = "10.1.1.0/24"
+
+# Spoke B — App Tier
+spoke_b_address_space = ["10.2.0.0/16"]
+spoke_b_subnet_cidr   = "10.2.1.0/24"

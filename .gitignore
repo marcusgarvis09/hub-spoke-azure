@@ -1,0 +1,21 @@
+# Terraform state — never commit state files (contain secrets and resource IDs)
+*.tfstate
+*.tfstate.*
+.terraform/
+.terraform.lock.hcl
+
+# Variable files with real values — use the .example file instead
+terraform.tfvars
+
+# SSH keys — NEVER commit private keys
+ssh_key
+ssh_key.pub
+
+# OS junk
+.DS_Store
+Thumbs.db
+
+# Editor
+.vscode/
+.idea/
+*.swp
